@@ -26,6 +26,8 @@
   -webkit-tap-highlight-color:transparent;
 }
 
+html{scroll-behavior:smooth}
+
 body{
   background:var(--bg);
   color:#fff;
@@ -79,9 +81,7 @@ header p{
   max-width:390px;
 }
 
-.container{
-  padding-bottom:40px;
-}
+.container{padding-bottom:40px}
 
 /* CARDS */
 .card{
@@ -94,9 +94,7 @@ header p{
   transition:border-color .3s;
 }
 
-.card:hover{
-  border-color:#c49b4e88;
-}
+.card:hover{border-color:#c49b4e88}
 
 .title{
   font-family:'Outfit',sans-serif;
@@ -111,12 +109,12 @@ header p{
   margin-bottom:22px;
 }
 
-/* QR */
+/* QR CODE */
 .qr-box{
   min-height:300px;
   border:2px solid var(--gold);
   border-radius:14px;
-  background:#090909;
+  background:#fff;
   display:flex;
   justify-content:center;
   align-items:center;
@@ -125,15 +123,15 @@ header p{
 }
 
 .qr-box img{
+  display:block;
   width:100%;
-  max-width:270px;
-  max-height:270px;
+  max-width:280px;
+  max-height:280px;
   object-fit:contain;
-  background:white;
   border-radius:8px;
 }
 
-/* AMOUNT */
+/* COLLECTION */
 .amount-label{
   text-align:center;
   font-size:11px;
@@ -184,11 +182,8 @@ header p{
   color:var(--muted);
 }
 
-.progress-info span:last-child{
-  color:var(--gold);
-}
+.progress-info span:last-child{color:var(--gold)}
 
-/* MONEY DETAILS */
 .money-details{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -213,11 +208,11 @@ header p{
 .money-item h3{
   font-family:'Outfit',sans-serif;
   font-size:22px;
-  color:var(--gold-light);
+  color:var(--light);
   margin-top:9px;
 }
 
-/* LOADING ANIMATION */
+/* ANIMATION */
 .calculation{
   text-align:center;
   margin-top:25px;
@@ -252,9 +247,7 @@ header p{
 }
 
 /* MESSAGE */
-.form-group{
-  margin-top:16px;
-}
+.form-group{margin-top:16px}
 
 label{
   display:block;
@@ -275,13 +268,9 @@ input,textarea{
   transition:border-color .3s;
 }
 
-input:focus,textarea:focus{
-  border-color:var(--gold);
-}
+input:focus,textarea:focus{border-color:var(--gold)}
 
-input::placeholder,textarea::placeholder{
-  color:#716c62;
-}
+input::placeholder,textarea::placeholder{color:#716c62}
 
 textarea{
   min-height:105px;
@@ -303,13 +292,8 @@ button{
   transition:transform .25s,filter .25s;
 }
 
-button:active{
-  transform:scale(.97);
-}
-
-button:hover{
-  filter:brightness(1.1);
-}
+button:active{transform:scale(.97)}
+button:hover{filter:brightness(1.1)}
 
 .status{
   color:var(--gold);
@@ -339,7 +323,7 @@ footer p{
   margin-top:12px;
 }
 
-/* ANIMATION */
+/* ANIMATIONS */
 @keyframes appear{
   from{opacity:0;transform:translateY(22px)}
   to{opacity:1;transform:translateY(0)}
@@ -384,11 +368,7 @@ footer p{
     <p class="subtitle">Scan the QR code below to contribute.</p>
 
     <div class="qr-box">
-      <img
-        src="YOUR_QR_IMAGE_URL"
-        alt="Payment QR Code"
-        onerror="this.style.display='none'"
-      >
+      <img src="qr.png" alt="Payment QR Code">
     </div>
   </section>
 
@@ -441,19 +421,14 @@ footer p{
     <form id="messageForm">
       <div class="form-group">
         <label for="name">YOUR NAME</label>
-        <input
-          type="text"
-          id="name"
-          placeholder="Enter your name (optional)"
-        >
+        <input type="text" id="name"
+          placeholder="Enter your name (optional)">
       </div>
 
       <div class="form-group">
         <label for="message">YOUR MESSAGE</label>
-        <textarea
-          id="message"
-          placeholder="Write your message..."
-        ></textarea>
+        <textarea id="message"
+          placeholder="Write your message..."></textarea>
       </div>
 
       <button type="submit">SUBMIT MESSAGE →</button>
@@ -484,22 +459,22 @@ function createState(){
   return {
     amount:0,
     start:Date.now(),
-    lastHour:Math.floor(Date.now()/HOUR),
-    history:[0]
+    lastHour:Math.floor(Date.now()/HOUR)
   };
 }
 
 function getState(){
   try{
     const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+
     if(saved &&
        Number.isFinite(saved.amount) &&
        Number.isFinite(saved.start) &&
-       Number.isFinite(saved.lastHour) &&
-       Array.isArray(saved.history)){
+       Number.isFinite(saved.lastHour)){
       return saved;
     }
   }catch(e){}
+
   return createState();
 }
 
@@ -521,9 +496,6 @@ function calculate(){
       Math.floor((state.lastHour*HOUR-state.start)/HOUR)
     );
 
-    // 48 hours ₹1-₹30
-    // Next 48 hours ₹30-₹60
-    // Repeat
     const phase=Math.floor(elapsedHours/48)%2;
 
     const increment=phase===0
@@ -532,16 +504,8 @@ function calculate(){
 
     state.amount+=increment;
 
-    // At target, begin a new cycle
     if(state.amount>=TARGET){
       state.amount=random(1500,9000);
-      state.history=[state.amount];
-    }else{
-      state.history.push(state.amount);
-    }
-
-    if(state.history.length>48){
-      state.history.shift();
     }
   }
 
@@ -549,7 +513,6 @@ function calculate(){
   render();
 }
 
-// Smooth counter animation
 function animateCounter(target){
   if(displayed===target)return;
 
@@ -599,7 +562,7 @@ function nextUpdate(){
   return Math.max(0,Math.ceil((next-Date.now())/60000));
 }
 
-// Message preview only
+// Message preview
 document.getElementById("messageForm").addEventListener("submit",function(e){
   e.preventDefault();
 
@@ -618,16 +581,14 @@ document.getElementById("messageForm").addEventListener("submit",function(e){
   this.reset();
 });
 
-// Initial calculation
+// Start calculation
 calculate();
 
-// Refresh countdown without changing the hourly amount
 setInterval(()=>{
   document.getElementById("calculationStatus").textContent=
     "NEXT UPDATE IN "+nextUpdate()+" MINUTES";
 },30000);
 
-// Hourly calculation check
 setInterval(calculate,30000);
 </script>
 
