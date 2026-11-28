@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080807">
+<title>Donate Us | Support</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#080807;
+  --card:#13120f;
+  --gold:#d5ad61;
+  --light:#f4dfa9;
+  --muted:#99948a;
+  --border:#493b20;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  background:var(--bg);
+  color:#fff;
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+
+button,input,textarea{
+  font:inherit;
+  outline:none;
+}
+
+.container{
+  width:min(100% - 30px,700px);
+  margin:auto;
+}
+
+/* HEADER */
+header{
+  padding:70px 15px 55px;
+  text-align:center;
+  background:radial-gradient(ellipse at top,#40301855,transparent 70%);
+  animation:appear .9s ease both;
+}
+
+.brand{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:5px;
+  font-weight:700;
+  margin-bottom:25px;
+}
+
+header h1{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(48px,11vw,82px);
+  line-height:1;
+  font-weight:800;
+  letter-spacing:2px;
+  background:linear-gradient(120deg,#fff2cb,#d5ad61,#a77c36);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+header p{
+  color:var(--muted);
+  margin:18px auto 0;
+  font-size:14px;
+  line-height:1.8;
+  max-width:390px;
+}
+
+.container{
+  padding-bottom:40px;
+}
+
+/* CARDS */
+.card{
+  background:linear-gradient(145deg,#181710,#10100e);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:25px;
+  margin-bottom:21px;
+  animation:appear .8s ease both;
+  transition:border-color .3s;
+}
+
+.card:hover{
+  border-color:#c49b4e88;
+}
+
+.title{
+  font-family:'Outfit',sans-serif;
+  font-size:20px;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:22px;
+}
+
+/* QR */
+.qr-box{
+  min-height:300px;
+  border:2px solid var(--gold);
+  border-radius:14px;
+  background:#090909;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  padding:12px;
+}
+
+.qr-box img{
+  width:100%;
+  max-width:270px;
+  max-height:270px;
+  object-fit:contain;
+  background:white;
+  border-radius:8px;
+}
+
+/* AMOUNT */
+.amount-label{
+  text-align:center;
+  font-size:11px;
+  letter-spacing:3px;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.amount{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(45px,11vw,65px);
+  font-weight:800;
+  color:var(--light);
+  text-align:center;
+  margin:13px 0 5px;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 25px #d5ad6130;
+}
+
+.target{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* PROGRESS */
+.progress{
+  height:10px;
+  background:#29251d;
+  border-radius:20px;
+  overflow:hidden;
+  margin:25px 0 12px;
+}
+
+.progress-fill{
+  width:0%;
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,#9c7435,#f5dfa6);
+  box-shadow:0 0 18px #d5ad6170;
+  transition:width 1s ease;
+}
+
+.progress-info{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.progress-info span:last-child{
+  color:var(--gold);
+}
+
+/* MONEY DETAILS */
+.money-details{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:25px;
+}
+
+.money-item{
+  background:#0a0a09;
+  border:1px solid #342b1a;
+  border-radius:12px;
+  padding:17px 12px;
+  text-align:center;
+}
+
+.money-item p{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.money-item h3{
+  font-family:'Outfit',sans-serif;
+  font-size:22px;
+  color:var(--gold-light);
+  margin-top:9px;
+}
+
+/* LOADING ANIMATION */
+.calculation{
+  text-align:center;
+  margin-top:25px;
+  padding:16px;
+  background:#0c0b09;
+  border:1px solid #3e311b;
+  border-radius:12px;
+}
+
+.loader{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  margin-bottom:12px;
+}
+
+.loader span{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--gold);
+  animation:loading 1.1s infinite ease-in-out;
+}
+
+.loader span:nth-child(2){animation-delay:.15s}
+.loader span:nth-child(3){animation-delay:.3s}
+
+.calculation p{
+  font-size:11px;
+  color:var(--gold);
+  letter-spacing:1px;
+}
+
+/* MESSAGE */
+.form-group{
+  margin-top:16px;
+}
+
+label{
+  display:block;
+  font-size:11px;
+  color:#c9c0ad;
+  font-weight:600;
+  margin-bottom:9px;
+}
+
+input,textarea{
+  width:100%;
+  padding:15px;
+  background:#090908;
+  border:1px solid #39301f;
+  border-radius:10px;
+  color:white;
+  font-size:13px;
+  transition:border-color .3s;
+}
+
+input:focus,textarea:focus{
+  border-color:var(--gold);
+}
+
+input::placeholder,textarea::placeholder{
+  color:#716c62;
+}
+
+textarea{
+  min-height:105px;
+  resize:vertical;
+}
+
+button{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:16px;
+  margin-top:17px;
+  background:linear-gradient(120deg,#f5dfa6,#b58a45);
+  color:#171006;
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:transform .25s,filter .25s;
+}
+
+button:active{
+  transform:scale(.97);
+}
+
+button:hover{
+  filter:brightness(1.1);
+}
+
+.status{
+  color:var(--gold);
+  font-size:12px;
+  text-align:center;
+  margin-top:14px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px 15px 45px;
+  border-top:1px solid #302719;
+}
+
+footer h3{
+  font-family:'Outfit',sans-serif;
+  letter-spacing:4px;
+  color:var(--gold);
+  font-size:14px;
+}
+
+footer p{
+  color:#777168;
+  font-size:11px;
+  line-height:2;
+  margin-top:12px;
+}
+
+/* ANIMATION */
+@keyframes appear{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes loading{
+  0%,80%,100%{transform:scale(.6);opacity:.4}
+  40%{transform:scale(1.3);opacity:1}
+}
+
+@media(max-width:480px){
+  header{padding:58px 12px 42px}
+  .card{padding:20px 16px}
+  .qr-box{min-height:270px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">SUPPORT • CONTRIBUTE • MAKE A DIFFERENCE</div>
+  <h1>DONATE US</h1>
+  <p>
+    Every contribution matters.
+    Your support brings us one step closer to our goal.
+  </p>
+</header>
+
+<main class="container">
+
+  <!-- QR PAYMENT -->
+  <section class="card">
+    <h2 class="title">Make A Contribution</h2>
+    <p class="subtitle">Scan the QR code below to contribute.</p>
+
+    <div class="qr-box">
+      <img
+        src="YOUR_QR_IMAGE_URL"
+        alt="Payment QR Code"
+        onerror="this.style.display='none'"
+      >
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="card">
+
+    <p class="amount-label">TOTAL COLLECTION</p>
+    <div class="amount" id="amount">₹0</div>
+    <p class="target">Target Amount: ₹15,000</p>
+
+    <div class="progress">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div class="progress-info">
+      <span>Collection progress</span>
+      <span id="percent">0%</span>
+    </div>
+
+    <div class="money-details">
+      <div class="money-item">
+        <p>REMAINING</p>
+        <h3 id="remaining">₹15,000</h3>
+      </div>
+
+      <div class="money-item">
+        <p>TARGET</p>
+        <h3>₹15,000</h3>
+      </div>
+    </div>
+
+    <div class="calculation">
+      <div class="loader">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <p id="calculationStatus">CALCULATING...</p>
+    </div>
+
+  </section>
+
+  <!-- MESSAGE -->
+  <section class="card">
+    <h2 class="title">Leave A Message</h2>
+    <p class="subtitle">
+      Share your wishes or a message. Both fields are optional.
+    </p>
+
+    <form id="messageForm">
+      <div class="form-group">
+        <label for="name">YOUR NAME</label>
+        <input
+          type="text"
+          id="name"
+          placeholder="Enter your name (optional)"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="message">YOUR MESSAGE</label>
+        <textarea
+          id="message"
+          placeholder="Write your message..."
+        ></textarea>
+      </div>
+
+      <button type="submit">SUBMIT MESSAGE →</button>
+      <p class="status" id="messageStatus"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  <h3>DONATE US</h3>
+  <p>
+    Thank you for your kindness and support.<br>
+    Made with care and gratitude.
+  </p>
+</footer>
+
+<script>
+const TARGET = 15000;
+const HOUR = 60 * 60 * 1000;
+const STORAGE_KEY = "donate_collection_v1";
+
+function random(min,max){
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function createState(){
+  return {
+    amount:0,
+    start:Date.now(),
+    lastHour:Math.floor(Date.now()/HOUR),
+    history:[0]
+  };
+}
+
+function getState(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(saved &&
+       Number.isFinite(saved.amount) &&
+       Number.isFinite(saved.start) &&
+       Number.isFinite(saved.lastHour) &&
+       Array.isArray(saved.history)){
+      return saved;
+    }
+  }catch(e){}
+  return createState();
+}
+
+let state=getState();
+let displayed=-1;
+
+function save(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+}
+
+function calculate(){
+  const currentHour=Math.floor(Date.now()/HOUR);
+
+  while(state.lastHour<currentHour){
+    state.lastHour++;
+
+    const elapsedHours=Math.max(
+      0,
+      Math.floor((state.lastHour*HOUR-state.start)/HOUR)
+    );
+
+    // 48 hours ₹1-₹30
+    // Next 48 hours ₹30-₹60
+    // Repeat
+    const phase=Math.floor(elapsedHours/48)%2;
+
+    const increment=phase===0
+      ? random(1,30)
+      : random(30,60);
+
+    state.amount+=increment;
+
+    // At target, begin a new cycle
+    if(state.amount>=TARGET){
+      state.amount=random(1500,9000);
+      state.history=[state.amount];
+    }else{
+      state.history.push(state.amount);
+    }
+
+    if(state.history.length>48){
+      state.history.shift();
+    }
+  }
+
+  save();
+  render();
+}
+
+// Smooth counter animation
+function animateCounter(target){
+  if(displayed===target)return;
+
+  const el=document.getElementById("amount");
+  const start=Math.max(0,displayed);
+  const begin=performance.now();
+
+  function frame(now){
+    const t=Math.min((now-begin)/850,1);
+    const eased=1-Math.pow(1-t,4);
+    const value=Math.round(start+(target-start)*eased);
+
+    el.textContent="₹"+value.toLocaleString("en-IN");
+
+    if(t<1){
+      requestAnimationFrame(frame);
+    }else{
+      displayed=target;
+    }
+  }
+
+  requestAnimationFrame(frame);
+}
+
+function render(){
+  const amount=Math.floor(state.amount);
+  const remaining=Math.max(0,TARGET-amount);
+  const percent=Math.min(100,(amount/TARGET)*100);
+
+  animateCounter(amount);
+
+  document.getElementById("remaining").textContent=
+    "₹"+remaining.toLocaleString("en-IN");
+
+  document.getElementById("progress").style.width=
+    percent+"%";
+
+  document.getElementById("percent").textContent=
+    percent.toFixed(1)+"%";
+
+  document.getElementById("calculationStatus").textContent=
+    "NEXT UPDATE IN "+nextUpdate()+" MINUTES";
+}
+
+function nextUpdate(){
+  const next=(state.lastHour+1)*HOUR;
+  return Math.max(0,Math.ceil((next-Date.now())/60000));
+}
+
+// Message preview only
+document.getElementById("messageForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const name=document.getElementById("name").value.trim();
+  const message=document.getElementById("message").value.trim();
+
+  if(!name&&!message){
+    document.getElementById("messageStatus").textContent=
+      "Please enter a name or message.";
+    return;
+  }
+
+  document.getElementById("messageStatus").textContent=
+    "Message preview: "+(name||"Anonymous")+" — "+(message||"No message");
+
+  this.reset();
+});
+
+// Initial calculation
+calculate();
+
+// Refresh countdown without changing the hourly amount
+setInterval(()=>{
+  document.getElementById("calculationStatus").textContent=
+    "NEXT UPDATE IN "+nextUpdate()+" MINUTES";
+},30000);
+
+// Hourly calculation check
+setInterval(calculate,30000);
+</script>
+
+</body>
+</html>
